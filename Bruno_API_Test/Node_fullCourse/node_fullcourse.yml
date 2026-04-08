@@ -5,12 +5,15 @@ info:
 
 http:
   method: POST
-  url: http://localhost:3500/api/courses
+  url: http://localhost:3500/api/users/register
   body:
     type: json
     data: |-
       {
-      "name": "javaScript"}
+        "name": "ali",
+        "email": "ali3@gmail.com",
+        "password": "ali@123"
+      }
   auth: inherit
 
 settings:
