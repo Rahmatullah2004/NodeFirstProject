@@ -24,7 +24,7 @@ const register = async (req, res, next) => {
 
   // hash password before saving to database
   const hashedPassword = await bcrypt.hash(req.body.password, 12);
-  userModel.register(req.body.name, req.body.email, hashedPassword);
+  await userModel.register(req.body.name, req.body.email, hashedPassword);
 
   //register user and send the new user
   const newUser = await userModel.getUserByEmail(req.body.email);
@@ -61,7 +61,7 @@ const login = async (req, res, next) => {
     { id: user.id, email: user.email },
     process.env.SECRET_KEY,
   );
-  res.header("Authorization", token).send("Login successfully");
+  res.header("Authorization", `Bearer ${token}`).send("Login successfully");
 };
 
 module.exports = { register, login };

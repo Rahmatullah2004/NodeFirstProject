@@ -21,13 +21,13 @@ class CourseModel {
   };
 
   static updateCourse = async (name, id) => {
-    pool.query("update courses set name = ? where id = ?", [name, id]);
+    await pool.query("update courses set name = ? where id = ?", [name, id]);
     return this.getCourse(id);
   };
 
   static deleteCourse = async (id) => {
-    const result = this.getCourse(id);
-    pool.query("delete from courses where id = ?", [id]);
+    const result = await this.getCourse(id);
+    await pool.query("delete from courses where id = ?", [id]);
     return result;
   };
 }

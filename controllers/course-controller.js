@@ -7,7 +7,7 @@ const getCourse = async (req, res, next) => {
     }
     res.send(result);
   } catch (error) {
-    next();
+    next(error);
   }
 };
 
@@ -16,7 +16,7 @@ const getCourses = async (req, res, next) => {
     const result = await courseModel.getCourses();
     res.send(result);
   } catch (error) {
-    next();
+    next(error);
   }
 };
 
@@ -28,7 +28,7 @@ const insertCourse = async (req, res, next) => {
     const result = await courseModel.insertCourse(req.body.name);
     res.send(result.insertId);
   } catch (error) {
-    next();
+    next(error);
   }
 };
 
@@ -43,7 +43,7 @@ const updateCourse = async (req, res, next) => {
     }
     res.send(result);
   } catch (error) {
-    next();
+    next(error);
   }
 };
 
@@ -55,7 +55,7 @@ const deleteCourse = async (req, res, next) => {
     }
     res.send(result);
   } catch (error) {
-    next();
+    next(error);
   }
 };
 
