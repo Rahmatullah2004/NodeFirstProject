@@ -1,0 +1,20 @@
+info:
+  name: node_fullcourse
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:3500/api/courses
+  body:
+    type: json
+    data: |-
+      {
+      "name": "javaScript"}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
