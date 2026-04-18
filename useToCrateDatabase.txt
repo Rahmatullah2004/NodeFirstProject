@@ -1,0 +1,5 @@
+	Database Name: department.
+		Table1: courses
+			column: id, name, createdAt
+		Table2: users
+			column: id, name, email, password
