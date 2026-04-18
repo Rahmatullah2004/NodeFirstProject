@@ -8,6 +8,16 @@ const errorHandler = require("./middleware/error-handler");
 const app = express();
 app.use(express.json());
 
+const cors = require("cors");
+// app.use(cors());
+app.use(
+  cors({
+    // origin: "http://localhost:5173",
+    // credentials: true,
+    exposedHeaders: ["authorization"],
+  }),
+);
+
 app.use("/api/courses", courseRoute);
 app.use("/", homeRoute);
 app.use("/api/users", userRoute);

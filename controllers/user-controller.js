@@ -61,7 +61,9 @@ const login = async (req, res, next) => {
     { id: user.id, email: user.email },
     process.env.SECRET_KEY,
   );
-  res.header("Authorization", `Bearer ${token}`).send("Login successfully");
+  res
+    .header("Authorization", `Bearer ${token}`)
+    .json({ message: "Login successfully" });
 };
 
 module.exports = { register, login };
